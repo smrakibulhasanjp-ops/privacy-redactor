@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Redactor — Local Screenshot Redactor, PII Masker &amp; EXIF Stripper</title>
+  <meta name="description" content="100% local browser screenshot redactor. Blackout, pixelate, blur, or annotate sensitive PII, automatically strip EXIF/GPS metadata, and export PNG/WebP/JPEG without uploading a single byte.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top Studio Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="bar-ink"></span>
+          <span class="bar-crimson"></span>
+        </div>
+        <div>
+          <h1>Privacy Redactor</h1>
+          <p class="brand-sub">LOCAL PII MASKER · AUTOMATIC EXIF STRIPPER · 0 BYTES UPLOADED</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <label class="btn btn-ghost btn-sm" title="Open an image from disk">
+          <input id="fileInput" type="file" accept="image/*" hidden>
+          Open Image
+        </label>
+        <button id="btnDemoTop" class="btn btn-ghost btn-sm" type="button" title="Generate a realistic fake SaaS dashboard to test redacting">
+          Load Demo Screenshot
+        </button>
+
+        <div class="divider-v" aria-hidden="true"></div>
+
+        <button id="btnUndo" class="btn btn-icon" type="button" title="Undo (Ctrl+Z)" disabled>↶</button>
+        <button id="btnRedo" class="btn btn-icon" type="button" title="Redo (Ctrl+Y)" disabled>↷</button>
+        <button id="btnPeek" class="btn btn-ghost btn-sm" type="button" title="Hold Space or click to peek original" disabled>
+          👁 Peek Original
+        </button>
+        <button id="btnClearRegions" class="btn btn-ghost btn-sm" type="button" title="Remove all redaction regions" disabled>
+          Clear All
+        </button>
+
+        <div class="divider-v" aria-hidden="true"></div>
+
+        <button id="btnTheme" class="btn btn-icon" type="button" title="Toggle Light / Dark Studio">◐</button>
+      </div>
+    </header>
+
+    <!-- Main Studio Layout -->
+    <div class="studio-body">
+      <!-- Left Tool Rail -->
+      <aside class="tool-rail" aria-label="Redaction Tools">
+        <div class="rail-section">
+          <span class="rail-heading">TOOL</span>
+          <button class="tool-btn active" data-tool="blackout" type="button" title="Solid Blackout (1) — Cryptographically irreversible flat fill">
+            <span class="tool-swatch swatch-blackout"></span>
+            <span class="tool-name">Blackout</span>
+            <kbd>1</kbd>
+          </button>
+          <button class="tool-btn" data-tool="pixelate" type="button" title="Heavy Pixelate (2) — Block-averaging mosaic">
+            <span class="tool-swatch swatch-pixelate"></span>
+            <span class="tool-name">Pixelate</span>
+            <kbd>2</kbd>
+          </button>
+          <button class="tool-btn" data-tool="blur" type="button" title="Gaussian Blur (3) — Multi-pass blur filter">
+            <span class="tool-swatch swatch-blur"></span>
+            <span class="tool-name">Blur</span>
+            <kbd>3</kbd>
+          </button>
+          <button class="tool-btn" data-tool="highlight" type="button" title="Highlight / Callout Box (4) — Non-destructive annotation box">
+            <span class="tool-swatch swatch-highlight"></span>
+            <span class="tool-name">Callout</span>
+            <kbd>4</kbd>
+          </button>
+        </div>
+
+        <div class="rail-section">
+          <span class="rail-heading">ACTIVE SETTINGS</span>
+
+          <!-- Blackout options -->
+          <div id="optBlackout" class="opt-group">
+            <label class="field-row">
+              <span>Fill Color</span>
+              <div class="color-swatches">
+                <button type="button" class="swatch-dot active" data-blackout-color="#0B0B0D" style="background:#0B0B0D" title="Obsidian"></button>
+                <button type="button" class="swatch-dot" data-blackout-color="#1E293B" style="background:#1E293B" title="Slate"></button>
+                <button type="button" class="swatch-dot" data-blackout-color="#DC2626" style="background:#DC2626" title="Crimson"></button>
+                <button type="button" class="swatch-dot" data-blackout-color="#FFFFFF" style="background:#FFFFFF" title="White"></button>
+                <input id="inpBlackoutColor" type="color" value="#0B0B0D" title="Custom color">
+              </div>
+            </label>
+            <label class="check-row">
+              <input id="chkBlackoutStamp" type="checkbox">
+              <span>Stamp <code>[REDACTED]</code> label</span>
+            </label>
+          </div>
+
+          <!-- Pixelate options -->
+          <div id="optPixelate" class="opt-group hidden">
+            <div class="slider-head">
+              <span>Block Size</span>
+              <span id="lblPixelSize" class="mono">18 px</span>
+            </div>
+            <input id="rngPixelSize" type="range" min="8" max="40" step="2" value="18">
+          </div>
+
+          <!-- Blur options -->
+          <div id="optBlur" class="opt-group hidden">
+            <div class="slider-head">
+              <span>Blur Radius</span>
+              <span id="lblBlurRadius" class="mono">18 px</span>
+            </div>
+            <input id="rngBlurRadius" type="range" min="6" max="48" step="2" value="18">
+          </div>
+
+          <!-- Highlight options -->
+          <div id="optHighlight" class="opt-group hidden">
+            <label class="field-row">
+              <span>Outline</span>
+              <div class="color-swatches">
+                <button type="button" class="swatch-dot active" data-callout-color="#DC2626" style="background:#DC2626" title="Crimson"></button>
+                <button type="button" class="swatch-dot" data-callout-color="#D97706" style="background:#D97706" title="Amber"></button>
+                <button type="button" class="swatch-dot" data-callout-color="#2563EB" style="background:#2563EB" title="Cobalt"></button>
+                <button type="button" class="swatch-dot" data-callout-color="#16A34A" style="background:#16A34A" title="Emerald"></button>
+                <input id="inpCalloutColor" type="color" value="#DC2626" title="Custom outline color">
+              </div>
+            </label>
+            <div class="slider-head">
+              <span>Stroke Width</span>
+              <span id="lblStrokeWidth" class="mono">4 px</span>
+            </div>
+            <input id="rngStrokeWidth" type="range" min="2" max="10" step="1" value="4">
+            <label class="check-row">
+              <input id="chkCalloutTint" type="checkbox" checked>
+              <span>Subtle tint fill</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Selected Region Inspector -->
+        <div id="selectedPanel" class="rail-section hidden">
+          <div class="rail-head-inline">
+            <span class="rail-heading">SELECTED REGION</span>
+            <button id="btnDeleteSelected" class="btn btn-danger-ghost btn-xs" type="button" title="Delete (Del / Backspace)">Delete</button>
+          </div>
+          <div id="selectedCoords" class="mono muted small-readout">x: 0 · y: 0 · 0×0</div>
+          <div class="mode-pills" id="selectedModePills">
+            <button type="button" data-sel-mode="blackout">Blackout</button>
+            <button type="button" data-sel-mode="pixelate">Pixelate</button>
+            <button type="button" data-sel-mode="blur">Blur</button>
+            <button type="button" data-sel-mode="highlight">Callout</button>
+          </div>
+        </div>
+
+        <!-- Regions List -->
+        <div class="rail-section rail-grow">
+          <div class="rail-head-inline">
+            <span class="rail-heading">REGIONS</span>
+            <span id="regionCountBadge" class="count-pill mono">0</span>
+          </div>
+          <ul id="regionList" class="region-list">
+            <li class="region-empty">Drag on the canvas to mask sensitive text, keys, or faces.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Center Interactive Canvas Workbench -->
+      <main id="workbench" class="workbench">
+        <!-- Empty Drop Onboarding State -->
+        <div id="emptyDrop" class="empty-drop">
+          <div class="empty-card">
+            <div class="empty-stamp mono">ZERO-UPLOAD LOCAL SANITIZER</div>
+            <h2>Drop a screenshot, paste with <kbd>Ctrl+V</kbd>, or pick a file</h2>
+            <p>Mask API keys, emails, balances, and faces with irreversible blackout, heavy pixelation, or blur — and strip EXIF/GPS metadata automatically.</p>
+            <div class="empty-actions">
+              <label class="btn btn-primary">
+                <input id="fileInputHero" type="file" accept="image/*" hidden>
+                Choose Screenshot / Photo
+              </label>
+              <button id="btnDemoHero" class="btn btn-crimson" type="button">
+                ⚡ Load Demo Screenshot
+              </button>
+            </div>
+            <div class="shortcut-strip mono">
+              <span><kbd>Ctrl+V</kbd> Paste</span>
+              <span><kbd>1</kbd>–<kbd>4</kbd> Tools</span>
+              <span><kbd>Space</kbd> Hold to Peek</span>
+              <span><kbd>Ctrl+Z</kbd> Undo</span>
+              <span><kbd>Del</kbd> Remove</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Canvas Viewport -->
+        <div id="canvasContainer" class="canvas-container hidden">
+          <canvas id="editorCanvas" aria-label="Screenshot Redaction Canvas"></canvas>
+          <div id="peekBanner" class="peek-banner hidden mono">PEEKING ORIGINAL — RELEASE SPACE TO RESTORE REDACTIONS</div>
+        </div>
+
+        <!-- Bottom Canvas Telemetry Bar -->
+        <div id="canvasStatusBar" class="canvas-statusbar mono hidden">
+          <span id="statusFileName">screenshot.png</span>
+          <span id="statusDimensions">0 × 0 px</span>
+          <span id="statusCursor">x: — y: —</span>
+          <span class="status-hint">Drag to draw · Click region to move/resize · Hold Space to peek</span>
+        </div>
+      </main>
+
+      <!-- Right Inspector: EXIF, Presentation Polish & Export -->
+      <aside class="inspector-rail" aria-label="Metadata, Presentation & Export">
+        <!-- EXIF & Metadata Stripping Inspector -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <h3>EXIF &amp; METADATA</h3>
+            <span id="exifBadge" class="badge badge-ok">CLEAN EXPORT</span>
+          </div>
+          <div id="exifSummary" class="exif-summary">
+            Load an image to inspect embedded JPEG EXIF, GPS, ICC, or PNG text metadata.
+          </div>
+          <ul id="exifDetails" class="exif-list hidden"></ul>
+          <div class="guarantee-box">
+            <strong>✓ EXIF/Metadata Stripped on Export</strong>
+            <span>Every export is re-encoded from a fresh pixel bitmap via HTML5 Canvas — camera model, GPS coordinates, software tags, and thumbnails are physically discarded.</span>
+          </div>
+        </section>
+
+        <!-- Presentation Polish -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <h3>PRESENTATION POLISH</h3>
+            <label class="switch">
+              <input id="chkPolish" type="checkbox">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div id="polishControls" class="polish-controls disabled">
+            <div class="slider-head">
+              <span>Frame Padding</span>
+              <span id="lblPolishPad" class="mono">48 px</span>
+            </div>
+            <input id="rngPolishPad" type="range" min="20" max="96" step="4" value="48" disabled>
+
+            <div class="slider-head">
+              <span>Corner Radius</span>
+              <span id="lblPolishRadius" class="mono">14 px</span>
+            </div>
+            <input id="rngPolishRadius" type="range" min="0" max="28" step="2" value="14" disabled>
+
+            <label class="check-row">
+              <input id="chkWindowDots" type="checkbox" checked disabled>
+              <span>macOS window bar &amp; dots</span>
+            </label>
+
+            <div class="backdrop-row">
+              <span class="field-caption">Backdrop</span>
+              <div class="backdrop-grid" id="backdropGrid">
+                <button type="button" class="bd-chip active" data-bd="stone" title="Warm Stone" style="background:linear-gradient(135deg,#EAE3D7,#D7CEC0)"></button>
+                <button type="button" class="bd-chip" data-bd="obsidian" title="Obsidian Studio" style="background:linear-gradient(135deg,#27272A,#09090B)"></button>
+                <button type="button" class="bd-chip" data-bd="sunset" title="Editorial Coral" style="background:linear-gradient(135deg,#FDE68A,#FCA5A5)"></button>
+                <button type="button" class="bd-chip" data-bd="mint" title="Studio Sage" style="background:linear-gradient(135deg,#D1FAE5,#A7F3D0)"></button>
+                <button type="button" class="bd-chip" data-bd="white" title="Pure White" style="background:#FFFFFF"></button>
+                <button type="button" class="bd-chip" data-bd="transparent" title="Transparent" style="background:repeating-conic-gradient(#d4d4d4 0% 25%,#ffffff 0% 50%) 50% / 10px 10px"></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Export Panel -->
+        <section class="panel-card">
+          <div class="panel-head">
+            <h3>EXPORT CLEAN IMAGE</h3>
+            <span id="exportResLabel" class="mono muted">—</span>
+          </div>
+
+          <div class="format-segmented" id="formatSegmented" role="group" aria-label="Export Format">
+            <button type="button" class="fmt-btn active" data-fmt="image/png">PNG</button>
+            <button type="button" class="fmt-btn" data-fmt="image/webp">WebP</button>
+            <button type="button" class="fmt-btn" data-fmt="image/jpeg">JPEG</button>
+          </div>
+
+          <div id="qualityWrap" class="opt-group hidden">
+            <div class="slider-head">
+              <span>Quality</span>
+              <span id="lblQuality" class="mono">92%</span>
+            </div>
+            <input id="rngQuality" type="range" min="50" max="100" step="2" value="92">
+          </div>
+
+          <div class="export-buttons">
+            <button id="btnDownload" class="btn btn-primary btn-block" type="button" disabled>
+              Download Redacted Image
+            </button>
+            <button id="btnCopyClipboard" class="btn btn-crimson-outline btn-block" type="button" disabled>
+              Copy to Clipboard
+            </button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

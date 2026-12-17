@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Privacy Redactor — Local Screenshot Redactor, PII Masker &amp; EXIF Stripper">
+  <defs>
+    <pattern id="paperDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#C9C2B6" opacity="0.55"/>
+    </pattern>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#171614" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Warm cream Swiss editorial paper backdrop -->
+  <rect width="1200" height="400" fill="#F4F0E8"/>
+  <rect width="1200" height="400" fill="url(#paperDots)"/>
+
+  <!-- Editorial rule frame -->
+  <rect x="24" y="24" width="1152" height="352" fill="none" stroke="#D8D1C4" stroke-width="1.2"/>
+  <line x1="24" y1="68" x2="1176" y2="68" stroke="#D8D1C4" stroke-width="1"/>
+  <line x1="24" y1="340" x2="1176" y2="340" stroke="#D8D1C4" stroke-width="1"/>
+
+  <!-- Top metadata bar -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#6B655D" letter-spacing="1.6">
+    <text x="48" y="51">LOCAL STUDIO // ZERO-UPLOAD REDACTION</text>
+    <text x="456" y="51" fill="#DC2626" font-weight="700">● EXIF + GPS STRIPPED ON EXPORT</text>
+    <text x="952" y="51">PNG · WEBP · JPEG</text>
+  </g>
+
+  <!-- Left editorial headline block -->
+  <g transform="translate(52, 134)">
+    <rect x="0" y="-26" width="170" height="22" fill="#111113"/>
+    <text x="10" y="-11" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#F4F0E8" letter-spacing="1.8">100% BROWSER-LOCAL</text>
+
+    <text x="0" y="54" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="900" fill="#111113" letter-spacing="-2.4">PRIVACY</text>
+    <!-- Redacted bar striking right beside / framing headline -->
+    <g transform="translate(0, 74)">
+      <rect x="0" y="0" width="388" height="62" fill="#111113"/>
+      <text x="14" y="48" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="52" font-weight="900" fill="#F4F0E8" letter-spacing="-1.6">REDACTOR</text>
+      <rect x="396" y="0" width="12" height="62" fill="#DC2626"/>
+    </g>
+
+    <text x="2" y="170" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="17.5" fill="#4B463F">
+      Blackout, pixelate, blur &amp; annotate screenshots — strip EXIF automatically.
+    </text>
+  </g>
+
+  <!-- Right Swiss-editorial redacted document artifact -->
+  <g transform="translate(650, 90)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="474" height="228" rx="8" fill="#FFFFFF" stroke="#D4CCC0" stroke-width="1.2"/>
+    <!-- Minimal macOS titlebar -->
+    <rect x="0" y="0" width="474" height="30" rx="8" fill="#FAF8F4"/>
+    <rect x="0" y="22" width="474" height="8" fill="#FAF8F4"/>
+    <line x1="0" y1="30" x2="474" y2="30" stroke="#E8E2D7" stroke-width="1"/>
+    <circle cx="18" cy="15" r="4.5" fill="#EF4444"/>
+    <circle cx="33" cy="15" r="4.5" fill="#F59E0B"/>
+    <circle cx="48" cy="15" r="4.5" fill="#22C55E"/>
+    <text x="176" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#78716C">production-billing.png</text>
+
+    <!-- Document fields with real redaction styles -->
+    <g transform="translate(24, 52)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+      <!-- Row 1: Solid blackout -->
+      <text x="0" y="16" font-size="11" fill="#78716C">API_SECRET_KEY</text>
+      <rect x="132" y="0" width="292" height="24" rx="2" fill="#0B0B0D"/>
+      <text x="234" y="16" font-size="10.5" font-weight="700" fill="#F4F0E8" letter-spacing="1.6">[REDACTED]</text>
+
+      <!-- Row 2: Pixelate mosaic -->
+      <text x="0" y="54" font-size="11" fill="#78716C">CUSTOMER_EMAIL</text>
+      <g transform="translate(132, 38)">
+        <rect x="0" y="0" width="24" height="22" fill="#D6D3D1"/>
+        <rect x="24" y="0" width="24" height="22" fill="#78716C"/>
+        <rect x="48" y="0" width="24" height="22" fill="#A8A29E"/>
+        <rect x="72" y="0" width="24" height="22" fill="#57534E"/>
+        <rect x="96" y="0" width="24" height="22" fill="#D6D3D1"/>
+        <rect x="120" y="0" width="24" height="22" fill="#44403C"/>
+        <rect x="144" y="0" width="24" height="22" fill="#A8A29E"/>
+        <rect x="168" y="0" width="24" height="22" fill="#78716C"/>
+        <rect x="192" y="0" width="24" height="22" fill="#D6D3D1"/>
+        <rect x="216" y="0" width="24" height="22" fill="#57534E"/>
+        <rect x="0" y="11" width="24" height="11" fill="#78716C"/>
+        <rect x="48" y="11" width="24" height="11" fill="#44403C"/>
+        <rect x="96" y="11" width="24" height="11" fill="#78716C"/>
+        <rect x="144" y="11" width="24" height="11" fill="#D6D3D1"/>
+        <rect x="192" y="11" width="24" height="11" fill="#44403C"/>
+      </g>
+
+      <!-- Row 3: Highlight Callout -->
+      <text x="0" y="92" font-size="11" fill="#78716C">STATUS_CODE</text>
+      <rect x="132" y="75" width="142" height="24" rx="3" fill="rgba(220,38,38,0.08)" stroke="#DC2626" stroke-width="2"/>
+      <text x="144" y="91" font-size="11.5" font-weight="700" fill="#B91C1C">502 BAD GATEWAY</text>
+
+      <!-- Row 4: Solid blackout bar -->
+      <text x="0" y="130" font-size="11" fill="#78716C">ACCOUNT_BAL</text>
+      <rect x="132" y="114" width="180" height="24" rx="2" fill="#0B0B0D"/>
+      <rect x="322" y="114" width="102" height="24" rx="2" fill="#0B0B0D"/>
+    </g>
+
+    <!-- Diagonal Crimson Redaction Stamp -->
+    <g transform="translate(328, 134) rotate(-11)">
+      <rect x="0" y="0" width="124" height="36" rx="3" fill="none" stroke="#DC2626" stroke-width="2.6"/>
+      <rect x="4" y="4" width="116" height="28" rx="1.5" fill="none" stroke="#DC2626" stroke-width="0.9"/>
+      <text x="62" y="23" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="900" fill="#DC2626" letter-spacing="2">SANITIZED</text>
+    </g>
+  </g>
+
+  <!-- Bottom technical strip -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#6B655D" letter-spacing="1.2">
+    <text x="48" y="363">BLACKOUT · PIXELATE · GAUSSIAN BLUR · CALLOUT · PRESENTATION FRAME · ZERO CDNS</text>
+    <text x="1032" y="363" fill="#111113" font-weight="700">CTRL+V READY</text>
+  </g>
+</svg>
